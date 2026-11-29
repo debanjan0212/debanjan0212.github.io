@@ -12,7 +12,7 @@ and about 22 agents in seven squads, **each added only when its trigger is met**
 | `aegis-war-room` | The orchestrator: incident flow, go / no-go, API, audit log | exists | :material-check-circle:{ .green } Active |
 | `aegis-pipelines` | Shared CI and security workflows | the third repository exists | :material-check-circle:{ .green } Active |
 | [`aegis-infra`](projects/aegis-infra.md) | The cluster and Argo CD, on kind, bare metal, AKS, GKE or EKS | the first shared cluster | :material-check-circle:{ .green } Active: kind proven, clouds tested but not yet applied |
-| `aegis-web` | The screen and voice | a second front end appears | :material-progress-clock: Not started; README says when |
+| [`aegis-web`](projects/aegis-web.md) | The console: sign-in, then the screens for each product | a second front end appears | :material-check-circle:{ .green } Active: sign-in, Overview and People |
 | [`aegis-deploy`](projects/aegis-deploy.md) | What runs where, installed by Argo CD | the first shared cluster | :material-check-circle:{ .green } Active: Keycloak sign-in |
 | `aegis-contracts` | The shapes agents exchange, and the model toggle | agents move out of the core repository | :material-progress-clock: Not started; README says when |
 | `aegis-agents` | The agents, grouped by squad | a second team writes agents | :material-progress-clock: Not started; README says when |

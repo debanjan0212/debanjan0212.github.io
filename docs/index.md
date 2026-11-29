@@ -73,6 +73,7 @@ nothing mocked.
 | [pythonscripts](projects/utilities.md) | S3 bucket analyser with Excel and PDF cost reports | :material-wrench: Utility |
 | [aegis-infra](projects/aegis-infra.md) | One cluster contract, five targets (kind, bare metal, AKS, GKE, EKS), Argo CD on top | :material-check-circle:{ .green } Active |
 | [aegis-deploy](projects/aegis-deploy.md) | What runs on the Aegis clusters; first piece: Keycloak sign-in | :material-check-circle:{ .green } Active |
-| `aegis-*` (6 repositories) | The rest of the Aegis platform split, each started when its trigger is met | :material-progress-clock: [Planned](roadmap.md) |
+| [aegis-web](projects/aegis-web.md) | The Aegis console: sign in through Keycloak, invite people, set who can change things | :material-check-circle:{ .green } Active |
+| `aegis-*` (5 repositories) | The rest of the Aegis platform split, each started when its trigger is met | :material-progress-clock: [Planned](roadmap.md) |
 
 Every public repository is also checked automatically, every day, on the [scorecard](scorecard.md).
