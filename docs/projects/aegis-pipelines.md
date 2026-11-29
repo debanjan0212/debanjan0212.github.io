@@ -27,5 +27,6 @@ Always pin by full commit SHA with the version in a comment; Dependabot proposes
 
 ## Status
 
-The workflows are on `main` and test themselves. No release is tagged yet, and no other repository calls them yet: each still has its own copy of
-`ci.yml` and `security.yml`. Moving them onto these shared workflows is on the [roadmap](../roadmap.md).
+Released as `v0.1.0`. [aegis-infra](aegis-infra.md) and [aegis-deploy](aegis-deploy.md) call the shared security
+workflow, and aegis-deploy also calls the Python CI. The older repositories still have their own copies of `ci.yml` and
+`security.yml`; moving them over is on the [roadmap](../roadmap.md).

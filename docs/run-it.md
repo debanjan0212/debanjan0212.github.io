@@ -131,6 +131,7 @@ Both need Docker (about 8 GB of memory), kind, kubectl and Helm. The first run t
 |---|---|---|---|
 | **Argus**: Prometheus, Grafana, Loki, Tempo, a three-service shop and Argus | `make up` | `make break SCENARIO=bad-deploy` (or `oom-kill`, `saturation`), then `make reports` | `make down` |
 | **IntentOps**: Argo Rollouts, Prometheus, External Secrets, Gateway API | `make up` | `make release-bad`: the SLO check fails and Argo Rollouts rolls it back | `make down` |
+| **aegis-infra**: a kind cluster with Argo CD, the same steps as on AKS, GKE or EKS | `export TF_VAR_state_passphrase=...` then `make apply` | `make plan TARGET=dev/azure` shows what a cloud would get, without creating it | `make destroy` |
 | **Aegis against the OpenTelemetry Demo** | clone [opentelemetry-demo](https://github.com/open-telemetry/opentelemetry-demo), `make start`, then `AEGIS_SOURCE=otel-demo make serve` | set the `paymentFailure` flag to 50% at http://localhost:8080/feature | `make stop` in the demo folder |
 
 ## Add a real model
