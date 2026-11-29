@@ -71,6 +71,8 @@ nothing mocked.
 | [meridian](projects/meridian.md) | AI trip planner: Vite + React on Netlify Functions, Supabase login | :material-check-circle:{ .green } Active |
 | [portfolio-website](projects/portfolio.md) | [debanjansre.online](https://debanjansre.online): replays real runs of the tools above | :material-check-circle:{ .green } Active |
 | [pythonscripts](projects/utilities.md) | S3 bucket analyser with Excel and PDF cost reports | :material-wrench: Utility |
-| `aegis-*` (8 repositories) | The Aegis platform split, created ahead of need | :material-progress-clock: [Planned](roadmap.md) |
+| [aegis-infra](projects/aegis-infra.md) | One cluster contract, five targets (kind, bare metal, AKS, GKE, EKS), Argo CD on top | :material-check-circle:{ .green } Active |
+| [aegis-deploy](projects/aegis-deploy.md) | What runs on the Aegis clusters; first piece: Keycloak sign-in | :material-check-circle:{ .green } Active |
+| `aegis-*` (6 repositories) | The rest of the Aegis platform split, each started when its trigger is met | :material-progress-clock: [Planned](roadmap.md) |
 
 Every public repository is also checked automatically, every day, on the [scorecard](scorecard.md).

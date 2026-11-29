@@ -11,14 +11,14 @@ and about 22 agents in seven squads, **each added only when its trigger is met**
 |---|---|---|---|
 | `aegis-war-room` | The orchestrator: incident flow, go / no-go, API, audit log | exists | :material-check-circle:{ .green } Active |
 | `aegis-pipelines` | Shared CI and security workflows | the third repository exists | :material-check-circle:{ .green } Active |
-| `aegis-infra` | The cluster and platform underneath | the first shared cluster | :material-progress-wrench: First pull request open |
-| `aegis-web` | The screen and voice | a second front end appears | :material-progress-clock: Name reserved |
-| `aegis-deploy` | Helm chart, per-environment settings, GitOps | the first shared cluster | :material-progress-clock: Name reserved |
-| `aegis-contracts` | The shapes agents exchange, and the model toggle | agents move out of the core repository | :material-progress-clock: Name reserved |
-| `aegis-agents` | The agents, grouped by squad | a second team writes agents | :material-progress-clock: Name reserved |
-| `aegis-connectors` | One MCP server per outside system, read and write separate | the third connector is written | :material-progress-clock: Name reserved |
-| `aegis-guard` | Policy engine, Code Guard, Patch, Red Team, compliance evidence | a second product wants the same guard | :material-progress-clock: Name reserved |
-| `aegis-evals` | Recorded incidents and scoring; blocks a release that scores worse | the second cloud model is in real use | :material-progress-clock: Name reserved |
+| [`aegis-infra`](projects/aegis-infra.md) | The cluster and Argo CD, on kind, bare metal, AKS, GKE or EKS | the first shared cluster | :material-check-circle:{ .green } Active: kind proven, clouds tested but not yet applied |
+| `aegis-web` | The screen and voice | a second front end appears | :material-progress-clock: Not started; README says when |
+| [`aegis-deploy`](projects/aegis-deploy.md) | What runs where, installed by Argo CD | the first shared cluster | :material-check-circle:{ .green } Active: Keycloak sign-in |
+| `aegis-contracts` | The shapes agents exchange, and the model toggle | agents move out of the core repository | :material-progress-clock: Not started; README says when |
+| `aegis-agents` | The agents, grouped by squad | a second team writes agents | :material-progress-clock: Not started; README says when |
+| `aegis-connectors` | One MCP server per outside system, read and write separate | the third connector is written | :material-progress-clock: Not started; README says when |
+| `aegis-guard` | Policy engine, Code Guard, Patch, Red Team, compliance evidence | a second product wants the same guard | :material-progress-clock: Not started; README says when |
+| `aegis-evals` | Recorded incidents and scoring; blocks a release that scores worse | the second cloud model is in real use | :material-progress-clock: Not started; README says when |
 
 | Phase | When | Repositories | Agents |
 |---|---|---|---|
@@ -32,7 +32,7 @@ and about 22 agents in seven squads, **each added only when its trigger is met**
 | Item | Repository |
 |---|---|
 | Release `develop` to `main` (23 commits ahead, including OpenTelemetry) | aegis-war-room |
-| Tag `v0.1.0` and move each repository's `security.yml` onto the shared workflow | aegis-pipelines |
+| Move the older repositories' `ci.yml` and `security.yml` onto the shared workflows (`v0.1.0`) | aegis-pipelines |
 | Three runs of each of five faults on the live cluster, beyond the first two runs of one | themis-agent-sre |
 | Single sign-on with viewer, approver and admin roles; Postgres for incidents | aegis-war-room |
 | Publish to PyPI | agent-harness-sdk |

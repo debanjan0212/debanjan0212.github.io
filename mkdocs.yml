@@ -46,6 +46,8 @@ nav:
       - agent-harness-sdk: projects/agent-harness-sdk.md
       - IntentOps: projects/intentops.md
       - aegis-pipelines: projects/aegis-pipelines.md
+      - aegis-infra: projects/aegis-infra.md
+      - aegis-deploy: projects/aegis-deploy.md
       - Observability reference: projects/observability.md
       - AWS EKS baselines: projects/terraform-iac.md
       - Meridian: projects/meridian.md
