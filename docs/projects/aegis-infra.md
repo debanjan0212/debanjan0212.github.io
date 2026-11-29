@@ -42,7 +42,7 @@ Other targets add `TARGET=dev/azure`, `dev/gcp`, `dev/aws` or `dev/baremetal`; e
 
 | Repository | How |
 |---|---|
-| [aegis-deploy](aegis-deploy.md) | Argo CD installs what aegis-deploy says: DNS, certificates, the gateway, Keycloak and the apps |
+| [aegis-deploy](aegis-deploy.md) | Argo CD will install what aegis-deploy says: DNS, certificates, the gateway, Keycloak and the apps. Not wired up yet |
 | [aegis-pipelines](aegis-pipelines.md) | Its security checks are the shared workflow, pinned by commit |
 
 ## Not done yet

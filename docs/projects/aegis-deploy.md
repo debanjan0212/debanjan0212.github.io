@@ -1,7 +1,8 @@
 # aegis-deploy
 
-**What runs on the Aegis clusters, and how it is set up.** Argo CD installs from this repository. The first piece is
-sign-in: Keycloak with two groups, `admin` and `read`, and a script that creates users from a file.
+**What runs on the Aegis clusters, and how it is set up.** Argo CD will install from this repository; that is not
+wired up yet. The first piece is sign-in, on your own machine with Docker Compose: Keycloak with two groups, `admin`
+and `read`, and a script that creates users from a file.
 
 [:fontawesome-brands-github: Repository](https://github.com/debanjan0212/aegis-deploy){ .md-button }
 ![ci](https://github.com/debanjan0212/aegis-deploy/actions/workflows/ci.yml/badge.svg)
@@ -37,7 +38,7 @@ make users    # creates the users in identity/users.csv
 
 | Repository | How |
 |---|---|
-| [aegis-infra](aegis-infra.md) | Builds the cluster and Argo CD; Argo CD then installs from here |
+| [aegis-infra](aegis-infra.md) | Builds the cluster and Argo CD; Argo CD will install from here, once the cluster setup is written |
 | [aegis-web](aegis-web.md) | The console signs people in through this realm and manages them on its People page |
 | [aegis-pipelines](aegis-pipelines.md) | Both its CI and security checks are the shared workflows |
 | [Aegis War Room](aegis-war-room.md) | Sign-in with roles is step 2 of the work the war room needs before it is split |

@@ -1,8 +1,8 @@
 # Observability reference
 
 **A cloud-neutral reference for an agentic application with full OpenTelemetry.** A browser UI, nine deterministic
-domain agents, idempotent writes, and traces, metrics, logs and browser RUM through an OpenTelemetry Collector to
-any OTLP backend.
+domain agents, idempotent writes, and traces, metrics and browser RUM through an OpenTelemetry Collector to any OTLP
+backend. Logs are JSON on stdout, carrying the trace ID.
 
 [:fontawesome-brands-github: Repository](https://github.com/debanjan0212/observability){ .md-button }
 ![ci](https://github.com/debanjan0212/observability/actions/workflows/ci.yml/badge.svg)

@@ -1,7 +1,8 @@
 # aegis-pipelines
 
-**The CI and security checks, written once.** Each repository calls these reusable workflows, so a scanner version
-or a rule changes in one place.
+**The CI and security checks, written once.** A repository calls these reusable workflows instead of keeping its own
+copy, so a scanner version or a rule changes in one place. The newer repositories call them; the older ones still
+keep their own copies.
 
 [:fontawesome-brands-github: Repository](https://github.com/debanjan0212/aegis-pipelines){ .md-button }
 ![selftest](https://github.com/debanjan0212/aegis-pipelines/actions/workflows/selftest.yml/badge.svg)
@@ -27,6 +28,6 @@ Always pin by full commit SHA with the version in a comment; Dependabot proposes
 
 ## Status
 
-Released as `v0.1.0`. [aegis-infra](aegis-infra.md) and [aegis-deploy](aegis-deploy.md) call the shared security
-workflow, and aegis-deploy also calls the Python CI. The older repositories still have their own copies of `ci.yml` and
+Released as `v0.1.0`. [aegis-infra](aegis-infra.md), [aegis-deploy](aegis-deploy.md) and [aegis-web](aegis-web.md)
+call the shared security workflow, and aegis-deploy also calls the Python CI. The older repositories still have their own copies of `ci.yml` and
 `security.yml`; moving them over is on the [roadmap](../roadmap.md).

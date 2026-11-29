@@ -16,7 +16,7 @@ and a human review.
   guessing.
 - **Read-only by construction**: tools are filtered on the MCP `readOnlyHint`; in-cluster RBAC is read-only too.
 - Five recorded incidents replayed through the real MCP protocol, scored on cause, component, action and safety,
-  in CI on every push.
+  in CI on every pull request and every push to `main`.
 - Its MCP server works from Claude, Cursor or any MCP client.
 
 ## Run it

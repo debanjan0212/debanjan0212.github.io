@@ -1,7 +1,7 @@
 # Projects
 
-One page per repository, all in the same shape: what it does, how to run it, what it connects to, what it costs, and
-what is not done yet. The repository's README is always the source of truth; these pages point into it.
+One page per repository: what it does, how to run it and what it connects to. Most pages also say what is not done
+yet; costs are on the [Cost](../cost.md) page. The repository's README is always the source of truth; these pages point into it.
 
 | Group | Repositories |
 |---|---|

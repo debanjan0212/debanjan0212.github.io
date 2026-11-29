@@ -46,8 +46,9 @@ The shared versions of these checks live in [aegis-pipelines](projects/aegis-pip
 ## Design rules for the agent tools
 
 1. **Offline first.** It runs with no cloud and no API key; a model and a cloud are settings, never code.
-2. **A human approves every change**, and the approval is tied to the exact plan.
+2. **Risky actions wait for a human.** Policy, not the model, decides which ones; in Aegis the approval is tied to the exact plan.
 3. **Agents choose from an allow-list**; the guard that checks them is code, not a model.
 4. **Telemetry and logs are untrusted input.**
-5. **Everything is traced** with OpenTelemetry and recorded in an audit log.
+5. **Everything is recorded.** Argus, the SDK and Themis trace each step with OpenTelemetry (Aegis does on
+   `develop`), and Aegis keeps a hash-chained audit log.
 6. **A component is added only when its trigger is met.** Each one costs something to run, to secure and to explain.
