@@ -102,7 +102,6 @@ themis key --scopes ingest    # for your agents
 ```bash
 # Terminal 3: Aegis War Room, which receives the incidents
 cd aegis-war-room && source .venv/bin/activate
-git switch develop    # Aegis's own spans are on develop until its next release; main still receives incidents
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:8600
 export OTEL_EXPORTER_OTLP_HEADERS="Authorization=Bearer%20<the ingest key>"
 make serve                                                  # http://localhost:8000

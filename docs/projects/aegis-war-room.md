@@ -49,13 +49,12 @@ Models: **Offline rules** by default; Azure OpenAI, AWS Bedrock and Google Verte
 
 | Repository | How |
 |---|---|
-| [Themis](themis.md) | Receives Themis incidents; reports its own agents to Themis (on `develop`) |
+| [Themis](themis.md) | Receives Themis incidents; reports its own agents to Themis |
 | [aegis-pipelines](aegis-pipelines.md) | The shared CI and security workflows written for the Aegis family |
-| `aegis-*` | The planned split of this repository; see the [roadmap](../roadmap.md) |
+| `aegis-*` | The services split out of this repository; see the [roadmap](../roadmap.md) |
 
 ## Not done yet
 
 - Cloud models are wired but not yet proven with a real call.
 - No login: it listens on your machine only. Do not put it on the public internet.
 - Incidents live in memory; the audit log on disk survives a restart.
-- `develop` is 25 commits ahead of `main` (29 November 2026): the next release is due.
