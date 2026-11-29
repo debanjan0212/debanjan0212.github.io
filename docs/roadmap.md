@@ -1,0 +1,39 @@
+# Roadmap
+
+## The Aegis platform split
+
+Today `aegis-war-room` holds the whole Aegis system. The plan in its
+[ROADMAP](https://github.com/debanjan0212/aegis-war-room/blob/main/docs/ROADMAP.md) and
+[BLUEPRINT](https://github.com/debanjan0212/aegis-war-room/blob/main/docs/BLUEPRINT.md) grows it to nine repositories
+and about 22 agents in seven squads, **each added only when its trigger is met**.
+
+| Repository | What will live there | Added when | Today |
+|---|---|---|---|
+| `aegis-war-room` | The orchestrator: incident flow, go / no-go, API, audit log | exists | :material-check-circle:{ .green } Active |
+| `aegis-pipelines` | Shared CI and security workflows | the third repository exists | :material-check-circle:{ .green } Active |
+| `aegis-infra` | The cluster and platform underneath | the first shared cluster | :material-progress-wrench: First pull request open |
+| `aegis-web` | The screen and voice | a second front end appears | :material-progress-clock: Name reserved |
+| `aegis-deploy` | Helm chart, per-environment settings, GitOps | the first shared cluster | :material-progress-clock: Name reserved |
+| `aegis-contracts` | The shapes agents exchange, and the model toggle | agents move out of the core repository | :material-progress-clock: Name reserved |
+| `aegis-agents` | The agents, grouped by squad | a second team writes agents | :material-progress-clock: Name reserved |
+| `aegis-connectors` | One MCP server per outside system, read and write separate | the third connector is written | :material-progress-clock: Name reserved |
+| `aegis-guard` | Policy engine, Code Guard, Patch, Red Team, compliance evidence | a second product wants the same guard | :material-progress-clock: Name reserved |
+| `aegis-evals` | Recorded incidents and scoring; blocks a release that scores worse | the second cloud model is in real use | :material-progress-clock: Name reserved |
+
+| Phase | When | Repositories | Agents |
+|---|---|---|---|
+| 0 · Hackathon | now | 1 | 10 |
+| 1 · First hosted demo | a client can open it in a browser | 3: add `aegis-web`, `aegis-deploy` | 15 |
+| 2 · Platform | agents run as separate services | 8: add contracts, agents, connectors, guard, pipelines | 18 |
+| 3 · Product | a paying client | 9, plus a private config repository per client | 22 |
+
+## Next across the portfolio
+
+| Item | Repository |
+|---|---|
+| Release `develop` to `main` (23 commits ahead, including OpenTelemetry) | aegis-war-room |
+| Tag `v0.1.0` and move each repository's `security.yml` onto the shared workflow | aegis-pipelines |
+| Three runs of each of five faults on the live cluster, beyond the first two runs of one | themis-agent-sre |
+| Single sign-on with viewer, approver and admin roles; Postgres for incidents | aegis-war-room |
+| Publish to PyPI | agent-harness-sdk |
+| Cost from live usage (OpenCost) next to the estimate | intentops |

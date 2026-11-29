@@ -1,0 +1,89 @@
+site_name: Debanjan Das · Engineering
+site_url: https://debanjan0212.github.io/
+site_description: How my repositories fit together, how to run each one, and what it costs.
+site_author: Debanjan Das
+repo_url: https://github.com/debanjan0212
+repo_name: debanjan0212
+edit_uri: https://github.com/debanjan0212/debanjan0212.github.io/edit/main/docs/
+copyright: MIT licensed · every number on these pages links to where it was measured
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes
+    - content.code.copy
+    - content.action.edit
+    - search.suggest
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  icon:
+    repo: fontawesome/brands/github
+
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Run it: run-it.md
+  - Cost: cost.md
+  - Projects:
+      - projects/index.md
+      - Themis: projects/themis.md
+      - Aegis War Room: projects/aegis-war-room.md
+      - Argus: projects/argus.md
+      - agent-harness-sdk: projects/agent-harness-sdk.md
+      - IntentOps: projects/intentops.md
+      - aegis-pipelines: projects/aegis-pipelines.md
+      - Observability reference: projects/observability.md
+      - AWS EKS baselines: projects/terraform-iac.md
+      - Meridian: projects/meridian.md
+      - Portfolio site: projects/portfolio.md
+      - Utilities: projects/utilities.md
+  - Standards:
+      - standards.md
+      - Repository scorecard: scorecard.md
+  - Roadmap: roadmap.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed: {alternate_style: true}
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+plugins:
+  - search
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/debanjan0212
+    - icon: fontawesome/solid/globe
+      link: https://debanjansre.online
+
+extra_css:
+  - stylesheets/extra.css

@@ -1,0 +1,31 @@
+# aegis-pipelines
+
+**The CI and security checks, written once.** Each repository calls these reusable workflows, so a scanner version
+or a rule changes in one place.
+
+[:fontawesome-brands-github: Repository](https://github.com/debanjan0212/aegis-pipelines){ .md-button }
+![selftest](https://github.com/debanjan0212/aegis-pipelines/actions/workflows/selftest.yml/badge.svg)
+
+| Job | Tool | Fails when |
+|---|---|---|
+| Workflow security | zizmor | An action is not pinned to a commit, untrusted text reaches a script, or a job has wider permissions than it needs |
+| Secret scan | gitleaks | A secret is anywhere in the Git history |
+| Trivy | Trivy | A fixable high or critical finding in dependencies, Dockerfile, Kubernetes or IaC |
+| Python | Bandit, pip-audit | A medium or worse finding, or a known vulnerable dependency |
+| Static analysis | CodeQL | Results go to the Security tab |
+
+## Use it
+
+```yaml
+jobs:
+  security:
+    permissions: {contents: read, security-events: write}
+    uses: debanjan0212/aegis-pipelines/.github/workflows/security.yml@<FULL_COMMIT_SHA> # v0.1.0
+```
+
+Always pin by full commit SHA with the version in a comment; Dependabot proposes updates.
+
+## Status
+
+The workflows are on `main` and test themselves. No release is tagged yet, and no other repository calls them yet: each still has its own copy of
+`ci.yml` and `security.yml`. Moving them onto these shared workflows is on the [roadmap](../roadmap.md).
