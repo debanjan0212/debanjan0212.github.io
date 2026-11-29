@@ -15,4 +15,4 @@ Needs Python 3.8+, AWS credentials, and read-only IAM: `s3:ListAllMyBuckets`, `s
 
 ## debanjanops: the first portfolio
 
-The earlier portfolio, generated with Lovable. It has been replaced by [portfolio-website](portfolio.md).
+The earlier portfolio, generated with Lovable. Replaced by [portfolio-website](portfolio.md) and archived: it is read-only and kept for history.
