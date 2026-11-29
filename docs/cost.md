@@ -18,7 +18,7 @@ measured number; nothing else is a guess.
 | A model through Ollama on your machine | **$0** | Argus, IntentOps, agent-harness-sdk READMEs |
 | An incident investigated by Claude Haiku | **about $0.0037** each: 5 model calls, about 23,000 tokens | [Themis RESULTS-real.md](https://github.com/debanjan0212/themis-agent-sre/blob/main/docs/RESULTS-real.md) |
 | 1,000 such incidents a month | **about $3.70** *(extrapolated)* | the line above × 1,000 |
-| A small always-on AWS EKS dev cluster to host the tools | **about $160–220+** | [Terraform_IaC README](https://github.com/debanjan0212/Terraform_IaC#cost-overview-ap-southeast-1-rough-monthly) |
+| A small always-on AWS EKS dev cluster to host the tools | **about $160–220+**, more at the code's default node counts | [Terraform_IaC README](https://github.com/debanjan0212/Terraform_IaC#cost-overview-ap-southeast-1-rough-monthly) |
 
 ## Hosted models
 
@@ -54,8 +54,11 @@ From the [Terraform_IaC](projects/terraform-iac.md) baseline:
 | CloudWatch logs and metrics | about $5–15 |
 | **Total** | **about $160–220+** |
 
-For sizing: the Argus lab asks Docker for about 8 GB of memory, and 2 × t3.medium is 8 GB in total, so this
-baseline is roughly lab-sized. Themis's team mode adds a Postgres database, priced by your provider.
+Those figures assume 2 × t3.medium. As written, the code's defaults run 3 × t3.medium in AWS_Basic and
+13 × m5.xlarge in AWS_HELM, plus a NAT gateway the list leaves out, so expect more, and much more for AWS_HELM.
+
+For sizing: the Argus lab asks Docker for about 8 GB of memory, and AWS_Basic's 3 × t3.medium is 12 GB in total.
+Themis's team mode adds a Postgres database, priced by your provider.
 
 ### One production service, priced on every cloud
 
