@@ -23,7 +23,8 @@ the measurable parts every day, and the supply-chain table below says where each
    before a pull request is merged. The reviewer checks this; the ruleset does not require status checks yet.
 3. **Owners review the risky paths.** Policy files, security code and pipelines are listed in `.github/CODEOWNERS`.
 4. **Branches are named for what they hold**: `feature/`, `fix/`, `chore/`, `security/`, `docs/`.
-   The Aegis family adds Gitflow: `develop` is the next release, `release/` and `hotfix/` branches go to `main`.
+   Every repository, the Aegis family included, has one long-lived branch, `main`: branches start from it and merge
+   back into it by pull request, and releases are tags on `main`.
 5. **Versions are semantic**, and each `CHANGELOG.md` records them. Tagged releases have started with
    aegis-pipelines `v0.1.0`; the other repositories' versions are not tagged yet.
 
