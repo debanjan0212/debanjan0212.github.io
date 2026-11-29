@@ -1,8 +1,10 @@
 {% extends "base.html" %}
 
-{#- Link previews (Slack, LinkedIn, X) read these; MkDocs Material does not write them without its social plugin. -#}
+{#- Link previews (Slack, LinkedIn, X) read these; MkDocs Material does not write them without its social plugin.
+    The 404 page is rendered with no page, so it gets none. -#}
 {% block extrahead %}
   {{ super() }}
+  {%- if page %}
   {%- set og_title = config.site_name if page.is_homepage else (page.title | striptags) ~ " · " ~ config.site_name %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ config.site_name }}">
@@ -16,4 +18,5 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Debanjan Das · Engineering: reliability engineering for AI agents">
   <meta name="twitter:card" content="summary_large_image">
+  {%- endif %}
 {% endblock %}
