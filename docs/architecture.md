@@ -39,7 +39,7 @@ Every row is taken from the README of at least one of the two repositories it jo
 | Themis | agent-harness-sdk | The agent's autonomy (autonomous, supervised, suspended), its allow-list, and human approvals | HTTP, cached snapshot | `ThemisGate`, `ThemisPolicy`, `ThemisApprover` in the agent's constructor |
 | Themis | Aegis War Room | A suspended agent or quarantined tool opens a war-room incident | Alertmanager webhook | `THEMIS_WEBHOOKS=http://<aegis>:8000/api/alerts` |
 | Themis | Argus, Incident Commander | The same incident starts an investigation | Alertmanager webhook | Add `http://argus:8080/alertmanager` and `http://commander:8080/webhooks/alertmanager` to `THEMIS_WEBHOOKS` (comma-separated) |
-| Aegis War Room, Argus | Themis | Their own agents: Aegis sends two traces per incident (investigate, then act), Argus one per investigation | OTLP/HTTP | `OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_EXPORTER_OTLP_HEADERS` pointed at Themis. Aegis: on `develop`, not yet released to `main` |
+| Aegis War Room, Argus | Themis | Their own agents: Aegis sends two traces per incident (investigate, then act), Argus one per investigation | OTLP/HTTP | `OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_EXPORTER_OTLP_HEADERS` pointed at Themis |
 | IntentOps | Themis | Themis's own Kubernetes deployment: 3–8 replicas, PDB, autoscaler, canary, network policy | Rendered YAML | `deploy/intent.yaml` in Themis, then `make render` |
 | IntentOps | Argus | The SLO burn-rate alerts Argus answers, and the canary gates that stop bad releases before Argus is paged | Prometheus rules, Argo Rollouts | `intentops render` output applied to the cluster |
 | Argus | Your GitOps repository | The fix, as a branch `argus/<incident>` and a pull request | Git, GitHub API | `ARGUS_GITHUB_REPO`, `GITHUB_TOKEN`, `ARGUS_GITOPS_DIR` |
@@ -92,7 +92,7 @@ These are written into the code of the agent tools, not only into their READMEs.
 | **Telemetry and logs are hostile input.** Lines that read like instructions to an AI are quarantined | Aegis `security/injection.py`; SDK guardrails; Argus scenario 05 |
 | **Read-only by construction.** Investigators only see read-only tools | Argus filters on MCP `readOnlyHint`; SDK READ stage |
 | **The model and the cloud are settings, never code** | Aegis `config/models.yaml`; Argus and IntentOps `*_LLM_*` variables |
-| **Everything is recorded.** Hash-chained audit log, one span per step | Aegis `store.py`; OpenTelemetry in Argus, the SDK and Themis (Aegis: on `develop`). IntentOps has none |
+| **Everything is recorded.** Hash-chained audit log, one span per step | Aegis `store.py`; OpenTelemetry in Aegis, Argus, the SDK and Themis. IntentOps has none |
 
 ## How changes reach `main`
 

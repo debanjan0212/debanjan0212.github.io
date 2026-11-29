@@ -77,6 +77,7 @@ nothing mocked.
 | [aegis-infra](projects/aegis-infra.md) | One cluster contract, five targets (kind, bare metal, AKS, GKE, EKS), Argo CD on top | :material-check-circle:{ .green } Active |
 | [aegis-deploy](projects/aegis-deploy.md) | What runs on the Aegis clusters; first piece: Keycloak sign-in | :material-check-circle:{ .green } Active |
 | [aegis-web](projects/aegis-web.md) | The Aegis console: sign in through Keycloak, invite people, set who can change things | :material-check-circle:{ .green } Active |
-| `aegis-*` (5 repositories) | The rest of the Aegis platform split, each started when its trigger is met | :material-progress-clock: [Planned](roadmap.md) |
+| Aegis services: [aegis-contracts](https://github.com/debanjan0212/aegis-contracts), [aegis-agents](https://github.com/debanjan0212/aegis-agents), [aegis-connectors](https://github.com/debanjan0212/aegis-connectors), [aegis-guard](https://github.com/debanjan0212/aegis-guard), [clio-flight-recorder](https://github.com/debanjan0212/clio-flight-recorder), [iris-model-router](https://github.com/debanjan0212/iris-model-router) | The war room split into services: shared shapes and sign-in, the agents, their tools, the guard, the run recorder and the model router | :material-check-circle:{ .green } Active; see the [roadmap](roadmap.md) |
+| `aegis-evals` | Recorded incidents and scoring that block a release that scores worse | :material-progress-clock: [Planned](roadmap.md) |
 
 Every public repository is also checked automatically, every day, on the [scorecard](scorecard.md).
