@@ -13,7 +13,7 @@ measured number; nothing else is a guess.
 | Every demo, test and offline mode | **$0** | each README, *Start here* |
 | The kind labs (Argus, IntentOps, Themis `bench-real`) | **$0** on a laptop or on GitHub Actions for a public repository | Argus and IntentOps READMEs; Themis `bench-real.yml` |
 | This site | **$0**: GitHub Pages and Actions on a public repository | this repository |
-| An Aegis cluster on your laptop, with Argo CD and Keycloak | **$0** | [aegis-infra](projects/aegis-infra.md), [aegis-deploy](projects/aegis-deploy.md) |
+| An Aegis cluster on your laptop, with Argo CD, Keycloak and the console | **$0** | [aegis-infra](projects/aegis-infra.md), [aegis-deploy](projects/aegis-deploy.md), [aegis-web](projects/aegis-web.md) |
 | An Aegis cluster on AKS, GKE or EKS | charged from the minute it exists until `make destroy`; no measured figure yet | aegis-infra `docs/` |
 | A model through Ollama on your machine | **$0** | Argus, IntentOps, agent-harness-sdk READMEs |
 | An incident investigated by Claude Haiku | **about $0.0037** each: 5 model calls, about 23,000 tokens | [Themis RESULTS-real.md](https://github.com/debanjan0212/themis-agent-sre/blob/main/docs/RESULTS-real.md) |

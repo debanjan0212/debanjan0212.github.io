@@ -44,6 +44,7 @@ Every row is taken from the READMEs of the two repositories it joins. The last c
 | Argus | Your GitOps repository | The fix, as a branch `argus/<incident>` and a pull request | Git, GitHub API | `ARGUS_GITHUB_REPO`, `GITHUB_TOKEN`, `ARGUS_GITOPS_DIR` |
 | Argus's MCP server | Any MCP client | Read-only Prometheus, Loki, Tempo and Kubernetes tools | MCP | `argus-mcp` in your MCP client's config |
 | aegis-infra | aegis-deploy | A cluster with Argo CD; Argo CD then installs whatever aegis-deploy holds (today: Keycloak sign-in) | GitOps | Point Argo CD at the aegis-deploy repository |
+| aegis-web | aegis-deploy | Sign-in through the Keycloak realm, and the People page through Keycloak's admin API with the admin's own token | OpenID Connect with PKCE | `OIDC_ISSUER`, `OIDC_CLIENT_ID` (default: the local realm and `aegis-web`) |
 | portfolio-website | Argus, IntentOps, agent-harness-sdk | Recorded runs of each demo command, replayed on the page; the guardrail demo is a line-for-line port of the SDK's | Static data | `client/src/data/runs.ts` |
 
 ## One lab, four repositories, a real model

@@ -48,6 +48,7 @@ nav:
       - aegis-pipelines: projects/aegis-pipelines.md
       - aegis-infra: projects/aegis-infra.md
       - aegis-deploy: projects/aegis-deploy.md
+      - aegis-web: projects/aegis-web.md
       - Observability reference: projects/observability.md
       - AWS EKS baselines: projects/terraform-iac.md
       - Meridian: projects/meridian.md

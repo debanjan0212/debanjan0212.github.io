@@ -18,7 +18,10 @@ sign-in: Keycloak with two groups, `admin` and `read`, and a script that creates
 - Passwords of at least 12 characters, and a lockout after repeated wrong ones.
 - Sign-ins and admin actions recorded; sign-in records kept for 30 days.
 - A browser sign-in client for the console, `aegis-web`, using PKCE with no stored secret.
-- The users script never handles passwords: each new user gets an invite email.
+- The users script never handles passwords: each new user gets an invite email. Opening the link sets the password
+  and confirms the address, so there is no second email.
+- The console's client carries only the four user-management roles, so [aegis-web](aegis-web.md)'s People page can
+  invite and move people with the admin's own token.
 
 ## Run it (laptop, free)
 
@@ -35,5 +38,6 @@ make users    # creates the users in identity/users.csv
 | Repository | How |
 |---|---|
 | [aegis-infra](aegis-infra.md) | Builds the cluster and Argo CD; Argo CD then installs from here |
+| [aegis-web](aegis-web.md) | The console signs people in through this realm and manages them on its People page |
 | [aegis-pipelines](aegis-pipelines.md) | Both its CI and security checks are the shared workflows |
 | [Aegis War Room](aegis-war-room.md) | Sign-in with roles is step 2 of the work the war room needs before it is split |
