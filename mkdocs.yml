@@ -9,6 +9,8 @@ copyright: MIT licensed · every number on these pages links to where it was mea
 
 theme:
   name: material
+  custom_dir: overrides
+  favicon: assets/favicon.svg
   features:
     - navigation.tabs
     - navigation.sections

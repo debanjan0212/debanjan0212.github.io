@@ -1,7 +1,8 @@
 # Cost
 
-**Evaluating everything costs $0.** Every project runs offline on a laptop, and the full Kubernetes labs run in
-kind. Money is spent only when you choose a hosted model or a cloud cluster.
+**Evaluating the agent tools costs $0.** They run offline on a laptop, and the full Kubernetes labs run in kind.
+Money is spent only when you choose a hosted model or a cloud cluster, or run one of the three projects built for a
+cloud: Terraform_IaC and pythonscripts (AWS) and Meridian (Netlify and Supabase).
 
 Every figure below is taken from the repository named next to it. Figures marked *extrapolated* are arithmetic on a
 measured number; nothing else is a guess.
@@ -18,7 +19,7 @@ measured number; nothing else is a guess.
 | A model through Ollama on your machine | **$0** | Argus, IntentOps, agent-harness-sdk READMEs |
 | An incident investigated by Claude Haiku | **about $0.0037** each: 5 model calls, about 23,000 tokens | [Themis RESULTS-real.md](https://github.com/debanjan0212/themis-agent-sre/blob/main/docs/RESULTS-real.md) |
 | 1,000 such incidents a month | **about $3.70** *(extrapolated)* | the line above × 1,000 |
-| A small always-on AWS EKS dev cluster to host the tools | **about $160–220+**, more at the code's default node counts | [Terraform_IaC README](https://github.com/debanjan0212/Terraform_IaC#cost-overview-ap-southeast-1-rough-monthly) |
+| A small always-on AWS EKS dev cluster to host the tools | **about $160–220+**, more at the code's default node counts | [Terraform_IaC README](https://github.com/debanjan0212/Terraform_IaC#cost) |
 
 ## Hosted models
 

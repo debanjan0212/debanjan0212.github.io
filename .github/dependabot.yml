@@ -4,6 +4,9 @@ updates:
   - package-ecosystem: pip
     directory: /
     schedule: {interval: weekly}
+    # wait a week before proposing a new release, so a bad one has time to be caught and pulled
+    cooldown: {default-days: 7}
   - package-ecosystem: github-actions
     directory: /
     schedule: {interval: weekly}
+    cooldown: {default-days: 7}

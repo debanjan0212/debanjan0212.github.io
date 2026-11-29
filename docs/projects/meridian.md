@@ -26,5 +26,5 @@ npm run check && npm test && npm run build
 ```
 
 Deploying needs a Supabase project and a Netlify site; the six steps are in the
-[README](https://github.com/debanjan0212/meridian#set-up-once). Keep `PAYMENTS_MODE=off` until its go-live checklist
-is done.
+[README](https://github.com/debanjan0212/meridian#set-up-once). Start with `PAYMENTS_MODE=off`, or `sandbox` for
+Cashfree test payments. Use `live` only after its go-live checklist is done.
