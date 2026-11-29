@@ -19,15 +19,18 @@ repositories fit together, how to run each one, and what it costs.
 
 -   :material-play-circle: **[Run it](run-it.md)**
 
-    Every project runs offline in two to five minutes with no cloud account and no API key. Start here.
+    Every agent tool runs offline in two to five minutes, with no cloud account and no API key. Three projects are
+    built for a cloud and need an account: Terraform_IaC and pythonscripts (AWS) and Meridian (Netlify and Supabase).
+    Start here.
 
 -   :material-currency-usd: **[Cost](cost.md)**
 
-    $0 to evaluate everything. The real numbers for running it in a cloud, each one taken from its repository.
+    $0 to evaluate the agent tools. The real numbers for running it in a cloud, each one taken from its repository.
 
 -   :material-shield-check: **[Standards](standards.md)**
 
-    Branching, protection, pinned CI, scanning and the live [scorecard](scorecard.md) every repository is held to.
+    Branching, protection, pinned CI and scanning: the bar every repository is held to, where each one falls short,
+    and the live [scorecard](scorecard.md).
 
 </div>
 

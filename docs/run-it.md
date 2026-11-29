@@ -9,7 +9,7 @@ On Windows, use WSL2.
 |---|---|---|
 | Try any project in the terminal | Python 3.11+ and Git | $0 |
 | Open the Aegis war-room screen | the above, plus Node.js 22+ | $0 |
-| Run a full lab: a real Kubernetes cluster with a demo shop | Docker with about 8 GB of memory, [kind](https://kind.sigs.k8s.io/), [kubectl](https://kubernetes.io/docs/tasks/tools/), [Helm](https://helm.sh/docs/intro/install/) | $0 |
+| Run a full lab: a real Kubernetes cluster with a demo shop | Docker with about 8 GB of memory, [kind](https://kind.sigs.k8s.io/), [kubectl](https://kubernetes.io/docs/tasks/tools/), [Helm](https://helm.sh/docs/intro/install/). The aegis-infra lab uses OpenTofu and Terragrunt instead of kind and Helm ([below](#the-full-labs-a-real-cluster-on-your-laptop)) | $0 |
 | Use a real AI model | any one of: [Ollama](https://ollama.com) locally (free), a DeepSeek / OpenAI-compatible key, Claude, or Azure OpenAI / Bedrock / Vertex | see [Cost](cost.md) |
 
 ## Two minutes each: one project at a time
@@ -125,14 +125,14 @@ cd themis-agent-sre && make ecosystem
 
 ## The full labs: a real cluster on your laptop
 
-Both need Docker (about 8 GB of memory), kind, kubectl and Helm. The first run takes 5–10 minutes.
+What each lab needs is in the second column. The first run takes 5–10 minutes.
 
-| Lab | Start | Break something | Clean up |
-|---|---|---|---|
-| **Argus**: Prometheus, Grafana, Loki, Tempo, a three-service shop and Argus | `make up` | `make break SCENARIO=bad-deploy` (or `oom-kill`, `saturation`), then `make reports` | `make down` |
-| **IntentOps**: Argo Rollouts, Prometheus, External Secrets, Gateway API | `make up` | `make release-bad`: the SLO check fails and Argo Rollouts rolls it back | `make down` |
-| **aegis-infra**: a kind cluster with Argo CD, the same steps as on AKS, GKE or EKS | `export TF_VAR_state_passphrase=...` then `make apply` | `make plan TARGET=dev/azure` shows what a cloud would get, without creating it | `make destroy` |
-| **Aegis against the OpenTelemetry Demo** | clone [opentelemetry-demo](https://github.com/open-telemetry/opentelemetry-demo), `make start`, then `AEGIS_SOURCE=otel-demo make serve` | set the `paymentFailure` flag to 50% at http://localhost:8080/feature | `make stop` in the demo folder |
+| Lab | Needs | Start | Break something | Clean up |
+|---|---|---|---|---|
+| **Argus**: Prometheus, Grafana, Loki, Tempo, a three-service shop and Argus | Docker (about 8 GB of memory), kind, kubectl, Helm | `make up` | `make break SCENARIO=bad-deploy` (or `oom-kill`, `saturation`), then `make reports` | `make down` |
+| **IntentOps**: Argo Rollouts, Prometheus, External Secrets, Gateway API | Docker (about 8 GB of memory), kind, kubectl, Helm | `make up` | `make release-bad`: the SLO check fails and Argo Rollouts rolls it back | `make down` |
+| **aegis-infra**: a kind cluster with Argo CD, the same steps as on AKS, GKE or EKS | Docker (about 4 GB of memory free), [OpenTofu](https://opentofu.org/docs/intro/install/) 1.13, [Terragrunt](https://terragrunt.gruntwork.io/docs/getting-started/install/) 1.2, kubectl | `export TF_VAR_state_passphrase=...` then `make apply` | With an Azure login, `make plan TARGET=dev/azure` shows what a cloud would get, without creating it | `make destroy` |
+| **Aegis against the OpenTelemetry Demo** | Docker (about 8 GB of memory) | clone [opentelemetry-demo](https://github.com/open-telemetry/opentelemetry-demo), `make start`, then `AEGIS_SOURCE=otel-demo make serve` | set the `paymentFailure` flag to 50% at http://localhost:8080/feature | `make stop` in the demo folder |
 
 ## Add a real model
 

@@ -58,4 +58,4 @@ Models: **Offline rules** by default; Azure OpenAI, AWS Bedrock and Google Verte
 - Cloud models are wired but not yet proven with a real call.
 - No login: it listens on your machine only. Do not put it on the public internet.
 - Incidents live in memory; the audit log on disk survives a restart.
-- `develop` is 23 commits ahead of `main`: the next release is due.
+- `develop` is 25 commits ahead of `main` (29 November 2026): the next release is due.
