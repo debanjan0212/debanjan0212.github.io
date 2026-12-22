@@ -2,9 +2,8 @@
 
 ## The Aegis platform split
 
-Today `aegis-war-room` holds the agents, the defences and the incident flow. Four more repositories have code:
-`aegis-pipelines`, `aegis-infra`, `aegis-deploy` and `aegis-web`. The other five hold only a README that says when
-each one starts. The plan in war-room's
+Today `aegis-war-room` holds the first agents, the defences and the incident flow, and twelve more repositories have
+code of their own. Only `aegis-evals` is still a README that says when it starts. The plan in war-room's
 [ROADMAP](https://github.com/debanjan0212/aegis-war-room/blob/main/docs/ROADMAP.md) and
 [BLUEPRINT](https://github.com/debanjan0212/aegis-war-room/blob/main/docs/BLUEPRINT.md) grows the family to nine
 repositories, plus `aegis-infra`, which came later, and to about 22 agents in seven squads. **Each one is added only
@@ -23,9 +22,11 @@ when its trigger is met**.
 | [`aegis-guard`](https://github.com/debanjan0212/aegis-guard) | Everything that says no: allow, ask a person, or refuse each tool call | a second product wants the same guard | :material-check-circle:{ .green } Active: policy and approval checks |
 | [`clio-flight-recorder`](https://github.com/debanjan0212/clio-flight-recorder) | Every step of every run, in order and hash-chained, so a run can be replayed and an edit shows | not in the original plan | :material-check-circle:{ .green } Active |
 | [`iris-model-router`](https://github.com/debanjan0212/iris-model-router) | One OpenAI-compatible door to every model: local, Azure, AWS or Google, picked by `id` | not in the original plan | :material-check-circle:{ .green } Active |
+| [`janus-change-risk`](https://github.com/debanjan0212/janus-change-risk) | How risky a change is: a level, a score and each reason, shown to the person who approves it | not in the original plan | :material-check-circle:{ .green } Active: used by `aegis-agents` |
+| [`atlas-paved-road`](https://github.com/debanjan0212/atlas-paved-road) | One command that starts a new service with the family's checks already in it | not in the original plan | :material-check-circle:{ .green } Active |
 | `aegis-evals` | Recorded incidents and scoring; blocks a release that scores worse | the second cloud model is in real use | :material-progress-clock: Not started; README says when |
 
-The phases from war-room's ROADMAP. On 29 November 2026 Aegis sits between phase 0 and phase 1. Eleven repositories have code;
+The phases from war-room's ROADMAP. On 22 December 2026 Aegis sits between phase 0 and phase 1. Thirteen repositories have code;
 `aegis-evals` is the one still waiting for its trigger. Everything runs on a laptop, and there is no hosted demo yet.
 
 | Phase | When | Repositories | Agents |
