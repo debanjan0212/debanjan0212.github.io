@@ -30,17 +30,17 @@ the measurable parts every day, and the supply-chain table below says where each
 
 ## Supply chain
 
-| Practice | Enforced by | Not yet in (29 November 2026) |
+| Practice | Enforced by | Not yet in (22 December 2026) |
 |---|---|---|
-| Every GitHub Action is pinned to a full commit SHA, with the version in a comment | zizmor, in the repositories that call the shared security workflow (aegis-infra, aegis-deploy, aegis-web, aegis-pipelines and this site). Elsewhere the pins are kept by review | `ci.yml` in agent-harness-sdk, argus-sre-agent, intentops, observability and meridian uses version tags |
-| Dependabot proposes dependency, Docker and Actions updates weekly | `.github/dependabot.yml` | meridian, observability, pythonscripts, Terraform_IaC |
+| Every GitHub Action is pinned to a full commit SHA, with the version in a comment | zizmor, in the repositories that call the shared security workflow (aegis-infra, aegis-deploy, aegis-web, aegis-pipelines and this site). Elsewhere the pins are kept by review | none |
+| Dependabot proposes dependency, Docker and Actions updates weekly | `.github/dependabot.yml` | observability, pythonscripts, Terraform_IaC |
 | Python dependencies are installed from hashed lock files | `requirements.lock`, audited by pip-audit | agent-harness-sdk, argus-sre-agent and intentops run pip-audit without a hashed lock file; observability and pythonscripts have neither; this site pins its one package without a hash |
-| No secret ever in Git; the whole history is scanned | gitleaks | meridian scans only the new commits; portfolio-website, observability, pythonscripts and Terraform_IaC have no secret scan |
-| Dependencies, Dockerfiles, Kubernetes and IaC are scanned for fixable high and critical findings | Trivy | meridian, observability, pythonscripts, Terraform_IaC |
-| Code is scanned | Bandit, CodeQL | meridian, observability, pythonscripts, Terraform_IaC |
+| No secret ever in Git; the whole history is scanned | gitleaks | portfolio-website scans the files, not the history; observability, pythonscripts and Terraform_IaC have no secret scan |
+| Dependencies, Dockerfiles, Kubernetes and IaC are scanned for fixable high and critical findings | Trivy | observability, pythonscripts, Terraform_IaC |
+| Code is scanned | Bandit, CodeQL | observability, pythonscripts, Terraform_IaC |
 | No long-lived cloud or model keys in CI | Workload identity federation (OIDC), as in Themis `bench-real` | none: no workflow reads a stored secret |
 
-The five `aegis-*` repositories that hold only a README have no workflows yet, so they are not in this table.
+`aegis-evals` holds only a README and has no workflows yet, so it is not in this table.
 
 The shared versions of these checks live in [aegis-pipelines](projects/aegis-pipelines.md).
 
